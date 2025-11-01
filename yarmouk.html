@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نادي اليرموك - تسجيل</title>
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        background: linear-gradient(to right, #1a73e8, #ff9900);
+        padding: 30px;
+    }
+    .container {
+        max-width: 600px;
+        margin: auto;
+        background-color: #ffffff;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        text-align: right;
+    }
+    h1 {
+        text-align: center;
+        color: #1a73e8;
+        margin-bottom: 25px;
+    }
+    label {
+        display: block;
+        margin: 15px 0 5px 0;
+        font-weight: bold;
+    }
+    input[type="text"], textarea {
+        width: 100%;
+        padding: 12px;
+        border-radius: 10px;
+        border: 1px solid #ccc;
+        margin-bottom: 10px;
+        resize: vertical;
+    }
+    button {
+        width: 100%;
+        background-color: #ff9900;
+        color: #fff;
+        border: none;
+        padding: 15px;
+        border-radius: 12px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    button:hover {
+        background-color: #e68a00;
+    }
+    #message {
+        margin-top: 20px;
+        font-weight: bold;
+        color: green;
+    }
+    .mailto-box {
+        background-color: #f1f1f1;
+        padding: 10px;
+        border-radius: 10px;
+        margin-top: 10px;
+        word-break: break-word;
+        display: none;
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>تسجيل نادي اليرموك</h1>
+    <form id="registrationForm">
+        <label for="name">الاسم الكامل:</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">البريد الإلكتروني:</label>
+        <input type="text" id="email" name="email" required>
+
+        <label for="preferences">ماذا تحب أن يتواجد في نادي اليرموك؟</label>
+        <textarea id="preferences" name="preferences" rows="4" required></textarea>
+
+        <label for="creativity">ماذا تحب أن يتواجد في لجنة الإبداع؟</label>
+        <textarea id="creativity" name="creativity" rows="4" required></textarea>
+
+        <button type="submit">إرسال</button>
+    </form>
+    <p id="message"></p>
+    <div class="mailto-box" id="mailtoBox"></div>
+</div>
+
+<script>
+document.getElementById('registrationForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const preferences = document.getElementById('preferences').value;
+    const creativity = document.getElementById('creativity').value;
+
+    const mailtoLink = `mailto:yarmoukalb@gmail.com?subject=تسجيل نادي اليرموك&body=الاسم: ${encodeURIComponent(name)}%0D%0Aالبريد: ${encodeURIComponent(email)}%0D%0Aماذا تحب أن يتواجد في النادي: ${encodeURIComponent(preferences)}%0D%0Aماذا تحب أن يتواجد في لجنة الإبداع: ${encodeURIComponent(creativity)}`;
+
+    document.getElementById('message').textContent = "تم تجهيز بريد الإرسال! يمكنك الضغط على الرابط لإرسال بياناتك:";
+    const mailtoBox = document.getElementById('mailtoBox');
+    mailtoBox.style.display = "block";
+    mailtoBox.innerHTML = `<a href="${mailtoLink}" style="color:#1a73e8; text-decoration:underline;">إرسال البيانات عبر البريد</a>`;
+});
+</script>
+</body>
+</html>
